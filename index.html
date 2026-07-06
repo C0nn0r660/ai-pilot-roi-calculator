@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Pilot ROI Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>AI Pilot ROI Calculator</h1>
+    <p>Estimate the monthly value of automating a repetitive workflow.</p>
+
+    <label>Hours saved per week</label>
+    <input id="hours" type="number" value="10">
+
+    <label>Hourly cost ($)</label>
+    <input id="rate" type="number" value="50">
+
+    <label>Monthly software cost ($)</label>
+    <input id="cost" type="number" value="200">
+
+    <button onclick="calculateROI()">Calculate</button>
+
+    <h2 id="result">Monthly ROI: $0</h2>
+  </main>
+
+  <script>
+    function calculateROI() {
+      const hours = parseFloat(document.getElementById('hours').value) || 0;
+      const rate = parseFloat(document.getElementById('rate').value) || 0;
+      const cost = parseFloat(document.getElementById('cost').value) || 0;
+      // hours per week -> monthly (approx 4.33 weeks per month)
+      const monthlyHours = hours * 4.33;
+      const savings = monthlyHours * rate;
+      const roi = savings - cost;
+      document.getElementById('result').textContent = `Monthly ROI: $${roi.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
